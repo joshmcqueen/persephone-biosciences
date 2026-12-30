@@ -1,0 +1,209 @@
+.ap-library {
+  --ap-line: 1px solid rgba(101, 14, 45, .23);
+  --ap-ink: #650e2d;
+  --ap-height: clamp(14rem, 50dvh, 42rem);
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: clamp(.75rem, 2.5dvh, 2.5rem) 6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(1.25rem, 3.5dvh, 3rem);
+  color: var(--ap-ink);
+}
+.ap-library .ap-head,
+.ap-library .ap-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.ap-library h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, min(5.8vw, 8.8dvh), 6.5rem);
+  line-height: 1.03;
+  font-weight: 750;
+  letter-spacing: -.065em;
+}
+.ap-topics {
+  display: flex;
+  gap: clamp(1.75rem, 3.3vw, 4rem);
+}
+.ap-topics button {
+  font: inherit;
+  font-size: clamp(1rem, 1.3vw, 1.375rem);
+  font-weight: 580;
+  color: inherit;
+  letter-spacing: -.025em;
+  background: transparent;
+  padding: .5rem 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+.ap-topics button[aria-selected="true"] {
+  font-weight: 760;
+  border-color: #f85d50;
+}
+.ap-topics button:hover { color: #a82d45; }
+.ap-library :is(button, a):focus-visible {
+  outline: 3px solid #35499d;
+  outline-offset: 3px;
+}
+.ap-spread {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: 5vw;
+  align-items: center;
+}
+.ap-spread[hidden] { display: none; }
+.ap-library a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.ap-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(var(--ap-height), 36vw);
+  overflow: hidden;
+}
+.ap-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#ap-research .ap-art {
+  background: #76082b url('../brand/burgundy.jpg') center / cover;
+}
+#ap-research .ap-art img {
+  width: auto;
+  height: 86%;
+  max-width: 90%;
+  object-fit: contain;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 10px 13px rgb(32 2 13 / .38));
+}
+#ap-research .ap-art::after {
+  content: '';
+  position: absolute;
+  bottom: -7%;
+  right: -3%;
+  width: 34%;
+  aspect-ratio: 402/482;
+  background: url('../brand/blue.png') center / contain no-repeat;
+  transform: rotate(22deg);
+}
+#ap-press .ap-art { height: auto; aspect-ratio: 16/9; }
+#ap-updates .ap-art { height: auto; aspect-ratio: 598/631; max-width: 53dvh; }
+.ap-caption {
+  display: block;
+  font-size: clamp(1rem, 1.25vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  margin: .8rem 0 0;
+}
+.ap-library :is(a .ap-caption, .ap-line strong) {
+  text-decoration-line: underline;
+  text-decoration-color: #ea8678;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1.5px;
+}
+.ap-library a:is(:hover, :focus-visible) :is(strong, .ap-caption) {
+  color: #304498;
+  text-decoration-color: currentColor;
+}
+.ap-library .ap-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--ap-line);
+}
+.ap-library .ap-index li {
+  margin: 0;
+  border-top: var(--ap-line);
+  padding: 0;
+}
+.ap-library .ap-index a {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+  padding: clamp(1rem, 2.8dvh, 2.4rem) 0;
+}
+.ap-library #ap-interviews .ap-index a { padding-block: clamp(.65rem, 1.7dvh, 1.5rem); }
+.ap-library #ap-updates .ap-index a { padding-block: clamp(.45rem, 1.1dvh, 1.3rem); }
+.ap-thumb {
+  width: clamp(5rem, 8.5vw, 9rem);
+  aspect-ratio: 1.22;
+  object-fit: cover;
+  object-position: top;
+  flex: none;
+}
+.ap-copy { flex: 1; }
+.ap-library .ap-line strong {
+  font-size: clamp(1.25rem, min(1.9vw, 3.4dvh), 2.1rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -.04em;
+}
+.ap-date {
+  flex-shrink: 0;
+  font-size: clamp(.875rem, 1vw, 1.125rem);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: #86485a;
+}
+.ap-library .ap-description,
+.ap-library .ap-feature p {
+  display: block;
+  margin: .42rem 0 0;
+  font-size: clamp(1rem, min(1.25vw, 2dvh), 1.375rem);
+  line-height: 1.42;
+  letter-spacing: -.01em;
+  color: #633442;
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ap-library .ap-spread:not([hidden]) { animation: ap-in .32s ease-out both; }
+  #ap-research .ap-art img { transition: transform .35s ease; }
+  #ap-research a:hover img { transform: scale(1.04) rotate(-2deg); }
+  @keyframes ap-in { from { opacity: 0; transform: translateY(5px); } }
+}
+@media (min-width: 721px) and (max-width: 1050px) {
+  .ap-spread { gap: 3vw; grid-template-columns: minmax(0, 31fr) minmax(0, 69fr); }
+  .ap-library .ap-line { flex-wrap: wrap; row-gap: .4rem; }
+  .ap-thumb { width: 4.2rem; }
+}
+@media (max-width: 720px) {
+  .ap-library .ap-head { display: block; }
+  .ap-topics { justify-content: space-between; gap: .4rem; margin-top: .75rem; }
+  .ap-topics button { font-size: clamp(.875rem, 3.9vw, 1rem); min-width: 0; }
+  .ap-library .ap-spread { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; flex: none; }
+  .ap-art { height: clamp(10rem, 50vw, 18rem); }
+  #ap-research .ap-art::after { width: 24%; right: 7%; }
+  #ap-updates .ap-art { height: clamp(10rem, 50vw, 18rem); aspect-ratio: auto; max-width: none; background: #ded4c2; }
+  #ap-updates .ap-art img { width: auto; }
+  .ap-library .ap-index a { gap: .75rem; align-items: flex-start; }
+  .ap-library #ap-updates .ap-index a { padding-block: .85rem; }
+  .ap-library .ap-line { flex-wrap: wrap; row-gap: .4rem; }
+  .ap-thumb { width: 19%; }
+  .ap-library .ap-description { text-wrap: wrap; }
+}
+@media (max-width: 355px) {
+  .ap-topics { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .ap-topics button { text-align: left; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .ap-library { padding-block: .25rem 1rem; gap: 1rem; }
+  .ap-library h2 { font-size: 2rem; }
+  .ap-spread { align-items: start; }
+  .ap-library .ap-index a { padding-block: .75rem; }
+  .ap-library .ap-line strong { font-size: 1.125rem; }
+}

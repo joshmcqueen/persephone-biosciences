@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="UTF-8">
+<title>Persephone · Phone layouts</title>
+<style>
+body{margin:0;font:16px system-ui;background:#260b16;color:#fff8ee}
+header{height:58px;display:flex;align-items:center;gap:15px;justify-content:center}
+main{height:calc(100dvh - 58px);display:grid;place-items:center;position:relative;overflow:hidden}
+iframe{position:absolute;display:block;border:0;background:#51091f}
+button,a{color:inherit;font:inherit;background:none;border:none;padding:6px;cursor:pointer}
+button[aria-pressed=true]{color:#ffac9e;text-decoration:underline;text-underline-offset:.3em}
+</style>
+</head>
+<body>
+<header><button aria-pressed="true">Portrait</button><button aria-pressed="false">Landscape</button><a href="./">Full size</a></header>
+<main><iframe title="Persephone Biosciences" allow="fullscreen" src="./"></iframe></main>
+<script>
+const frame=document.querySelector("iframe"),options=[...document.querySelectorAll("button")]
+function resize(){
+const vertical=options[0].getAttribute("aria-pressed")==="true",w=vertical?390:844,h=vertical?844:390
+frame.width=w;frame.height=h
+frame.style.transform="scale("+Math.min(innerWidth/w,(innerHeight-58)/h,1)+")"
+}
+options.forEach((b,i)=>b.onclick=()=>{options.forEach((t,j)=>t.setAttribute("aria-pressed",String(j===i)));resize()})
+addEventListener("resize",resize);resize()
+</script>
+</body></html>

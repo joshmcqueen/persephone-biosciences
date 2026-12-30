@@ -1,0 +1,98 @@
+/* The same percentage field stays in place as the viewer changes the assay. */
+[data-scene=biome] .plate img,[data-scene=biome]:has([data-world].ready) .plate img{filter:blur(16px) brightness(.43);transform:scale(1.09)}
+[data-scene=biome] .plate:after{background:linear-gradient(95deg,#40051d 4%,#41051ded 37%,#3a031c35 77%,#29011654)}
+.essay.e-biome{
+  grid-template-columns:1.04fr 1fr;
+  grid-template-rows:auto auto auto;
+  gap:0 5vw;align-content:center;
+  --d-gap:clamp(15px,2.8vh,36px);
+}
+.discovery-intro{grid-area:1/1}.discovery-choices{grid-area:2/1}.discovery-foot{grid-area:3/1}
+.e-biome .kicker{margin-bottom:var(--d-gap)}
+.e-biome h1{margin-bottom:.33em}
+.discovery-intro p:not(.kicker){max-width:48ch}
+.d-select{margin:var(--d-gap) 0 .85em;border-top:1px solid #ffe4de50}
+.d-select button{display:grid;grid-template-columns:2.15em 1fr auto;align-items:center;width:100%;text-align:left;gap:.3em;font-size:clamp(2.7rem,min(5.1vw,8.45dvh),7.3rem);padding:.22em 0;border-bottom:1px solid #ffe4de50;transition:border-color .3s,color .3s;min-height:56px}
+.d-select b{font-size:1em;letter-spacing:-.075em;font-weight:620;line-height:1.05;font-variant-numeric:tabular-nums}
+.d-select b span{font-size:.74em;margin-left:.055em}
+.d-select .test-title{font-weight:600;font-size:clamp(1rem,min(1.41vw,2.34dvh),1.6rem);letter-spacing:-.025em;line-height:1.37}
+.d-select .test-title small{display:block;margin-top:.18em;font-size:.85em;color:var(--cream);line-height:1.3;font-weight:450}
+.d-select .test-arrow{opacity:.4;font-size:.49em;font-weight:400;transition:transform .3s,opacity .3s;transform:translateX(-.25em)}
+.d-select button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.d-select button[aria-pressed=true] .test-arrow,.d-select button:hover .test-arrow{opacity:1;transform:translateX(0)}
+.d-select button[aria-pressed=true] b{color:var(--accent)}
+.d-select button[aria-pressed=true] .test-title{color:var(--cream)}
+.d-select button:hover{color:var(--accent)}
+.d-group{font-size:.92em;line-height:1.5}
+.e-biome .links{margin-top:calc(var(--d-gap)*.62)}
+.e-biome .source{margin-top:.52em}
+.discovery-figure{grid-area:1/2/4/3;justify-self:center;display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;text-align:center}
+.bio-square{width:min(100%,53dvh,37vw,46rem);aspect-ratio:1;position:relative}
+.e-biome .micro-view{position:absolute;inset:-7%;height:auto;min-height:0;opacity:0;visibility:hidden;scale:.74;transition:opacity .48s,scale .65s cubic-bezier(.16,.68,.22,1)}
+.e-biome .micro-view [data-world]{inset:0}
+.e-biome .micro-view [data-world]:not(.ready){background:url(../images/biome.webp) 92% center/cover no-repeat}
+.bio-wells{display:grid;grid-template-columns:repeat(10,1fr);gap:2%;position:absolute;inset:0;transition:opacity .25s,scale .45s;isolation:isolate}
+.bio-wells .well{border-radius:50%;position:relative;background:radial-gradient(ellipse at 55% 41%,#2f021b73 25%,#5e0c3345 49%,#f44f5929 61%,#ff957cb8 68%,#ffcdc34d 70%,transparent 71%);box-shadow:inset .5px 1px 2px #ffe6d7bf,0 2px 6px #19001080}
+.bio-wells .well:after{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(ellipse 25% 10% at 50% 9%,#fffef2c2,transparent),radial-gradient(ellipse 32% 10% at 56% 95%,#ff9b6973,transparent);rotate:-32deg}
+.bio-wells .well:before,.bio-wells i{position:absolute;inset:0;content:"";border-radius:50%;opacity:0;transform:scale(.23);transition:opacity .28s ease,transform .4s cubic-bezier(.18,.77,.21,1.16);transition-delay:calc((9 - var(--wave))*34ms)}
+.bio-wells .well:before{background:radial-gradient(circle at 38% 30%,#f5f5ff,#b5beff 25%,#7889ef 51%,#4745b8 64%,#dedfff 72%);box-shadow:0 0 13px #849cfe80}
+.bio-wells i{inset:19%;rotate:var(--turn);background:linear-gradient(#47368f,#373788) center 87% / 18% 54% no-repeat}
+.bio-wells i:before,.bio-wells i:after{content:"";position:absolute;width:19%;height:55%;border-radius:60px;background:#44368c;top:1%;left:41%;transform-origin:50% 90%;transform:rotate(33deg)}
+.bio-wells i:after{transform:rotate(-33deg)}
+.bio-wells .well.lit:before,.bio-wells .lit i{opacity:1;transform:none;transition-delay:calc(var(--wave)*34ms)}
+.e-biome .discovery-figure figcaption{line-height:1.5;opacity:1;margin:1em auto 0;min-height:3.4em;display:grid;align-content:center;gap:.25em;position:relative;width:100%}
+.d-key,.d-key span,.d-zoom{display:inline-flex;align-items:center;justify-content:center}
+.d-key{gap:1.5em;line-height:1.45;font-weight:650;font-variant-numeric:tabular-nums;font-size:1.08em}
+.d-key i{display:inline-block;margin-right:.45em;width:.86em;height:.86em;border-radius:50%;border:1.5px solid var(--accent)}
+.d-key i.lit{background:#b9c5ff;border-color:#bec9ff}
+.d-units{color:#f3d1d7}
+.d-zoom{position:relative;gap:.48em;font-size:clamp(.87rem,1.02vw,1.14rem);color:#cbd2ff;font-weight:650;min-height:44px;text-underline-offset:.22em}
+.d-zoom svg{width:1.2em;height:1.2em}
+.d-zoom:hover{text-decoration:underline}
+.is-magnified .micro-view{visibility:visible;opacity:1;scale:1.08}
+.is-magnified .bio-wells{opacity:0;scale:1.25}
+.is-magnified .d-plus{display:none}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes dew{from{opacity:0;transform:translateY(12px) scale(.42)}}
+ .bio-wells .well{animation:dew .52s calc((var(--wave)*44 + var(--seed)*4)*1ms) cubic-bezier(.19,.82,.26,1.08) backwards}
+}
+@media(max-height:650px) and (min-width:721px){
+ .bio-square{width:min(100%,48dvh,35vw)}
+ .e-biome .discovery-figure figcaption{margin-top:.6em}
+ .essay.e-biome{--d-gap:12px}
+ .d-select button{padding:.16em 0}
+ .d-select{margin-bottom:.5em}
+}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .essay.e-biome{grid-template-columns:100%;grid-template-rows:repeat(4,auto);--d-gap:14px;padding-block:14px;gap:0}
+ .e-biome h1{font-size:clamp(1.95rem,9.4vw,3.6rem)}
+ .discovery-intro p:not(.kicker){font-size:.94rem;line-height:1.44}
+ .d-select button{font-size:clamp(2rem,9vw,3.6rem);padding:.24em 0;grid-template-columns:2.1em 1fr auto;gap:.32em}
+ .d-select .test-title{font-size:clamp(.88rem,3.5vw,1.1rem)}
+ .d-select .test-title small{margin:.05em 0;font-size:.88em}
+ .d-group{font-size:.86rem}
+ .d-select{margin-bottom:.62em}
+ .discovery-figure{grid-area:3/1;margin-top:1.1em}
+ .discovery-foot{grid-area:4/1}
+ .bio-square{width:clamp(186px,min(31dvh,68vw),350px)}
+ .e-biome .discovery-figure figcaption{order:-1;margin:0 auto .8em}
+ .e-biome .links{margin-top:0}
+ .e-biome .source{margin-top:4px}
+ .e-biome .more{font-size:.9rem}
+ .e-biome .links{gap:.12em 1em}
+ .e-biome .kicker{font-size:.69rem}
+ .e-biome .micro-view [data-world]{inset:0}
+}
+@media(max-height:550px) and (min-width:600px) and (orientation:landscape){
+ .essay.e-biome{grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto 1fr;align-content:start;align-items:start;gap:0 4vw;--d-gap:9px}
+ .e-biome .discovery-figure{grid-area:1/2/4/3;align-self:start;position:sticky;top:8px;margin-top:0}
+ .bio-square{width:clamp(145px,calc(100dvh - 216px),265px)}
+ .discovery-foot{grid-area:3/1}
+ .d-select .test-title{font-size:.85rem}
+ .d-select button{font-size:2.05rem;min-height:45px;padding:.15em 0}
+ .d-select .test-title small{font-size:.8rem}
+ .d-group,.discovery-intro p:not(.kicker){font-size:.86rem;line-height:1.4}
+ .d-key{font-size:.92em;gap:.75em}
+ .e-biome .discovery-figure figcaption{order:0;margin:.5em auto 0}
+ .e-biome h1{font-size:2rem}
+}

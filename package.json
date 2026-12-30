@@ -1,0 +1,19 @@
+{
+  "name": "persephone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "offline": "node build.mjs --offline",
+    "start": "npm run build && esbuild --servedir=dist --serve=127.0.0.1:4317",
+    "test": "node test/sound.mjs && npm run build && npm run offline",
+    "test:browser": "npm test && node test/browser.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,102 @@
+.essay.e-infant {
+  grid-template-columns: minmax(0,32fr) minmax(0,41fr) minmax(228px,24fr);
+  grid-template-areas:"intro lens key" "credit lens key";
+  grid-template-rows: auto auto;
+  gap: 0 2vw;
+  align-content:center;
+  --pad:5vw;
+}
+.lens-copy{grid-area:intro;align-self:end}
+.lens-copy .choose{flex-wrap:wrap;row-gap:0}
+.lens-credit{grid-area:credit;align-self:start}
+.lens-credit .links{margin-top:.6em}
+.lens-view{grid-area:lens;text-align:center}
+.lens-view .lens-glass{width:100%;display:block;margin:auto;max-width:64dvh;overflow:visible}
+.lens-view figcaption{margin:.65em auto 0;max-width:36ch;text-wrap:balance}
+.lens-glass{filter:drop-shadow(0 10px 11px #562c5220)}
+.lens-unit{transition:opacity .3s}
+.lens-unit.lens-dim{opacity:.11}
+.lens-unit>g{animation:lens-focus .64s cubic-bezier(.18,.7,.18,1) var(--delay) both;transform-origin:0 0}
+@keyframes lens-focus{0%{opacity:.07;transform:translate(3px,-5px) scale(.6)}100%{opacity:1;transform:none}}
+.lens-key{grid-area:key}
+.lens-key .lens-hint,.lens-key .lens-note{
+  font-size:clamp(.84rem,1.06vw,1.17rem);
+  line-height:1.47;
+  color:#704055;
+}
+.lens-key .lens-note{margin-top:1.2em;max-width:36ch}
+.lens-list{margin-top:.75em}
+.lens-list button{
+  display:grid;width:100%;align-items:center;grid-template-columns:1.85em minmax(0,1fr) auto;
+  gap:.5em;min-height:45px;padding:.44em 0;
+  border-bottom:1px solid #650e2d29;
+  font-size:clamp(.93rem,1.2vw,1.45rem);
+  line-height:1.28;text-align:left;font-weight:530;
+}
+.lens-list button:hover,.lens-list button[aria-pressed=true]{color:var(--blue)}
+.lens-list button[aria-pressed=true]>span{text-decoration:underline;text-underline-offset:4px}
+.lens-list button svg{width:100%;height:auto;stroke:none;fill:none;overflow:visible}
+.lens-list button b{font-size:1.53em;font-weight:660;letter-spacing:-.055em}
+.lens-list .lens-within{display:block;font-size:.87em}
+.lens-list button[data-isolate="5"]{padding-left:1.35em}
+@media (max-width:960px) and (min-width:721px) and (min-aspect-ratio:4/5){
+ .essay.e-infant{grid-template-columns:1fr 1fr;grid-template-areas:"intro lens" "credit lens" "key lens";gap:0 4vw}
+ .lens-copy h1{font-size:clamp(2rem,4.2vw,3rem)}
+ .lens-view{align-self:start;position:sticky;top:3vh}
+ .lens-view .lens-glass{max-width:68dvh}
+ .lens-key{padding-top:1em}
+}
+@media (max-width:720px),(max-aspect-ratio:4/5){
+ .essay.e-infant{grid-template-columns:100%;grid-template-areas:"intro" "lens" "key" "credit";row-gap:1.25em;--pad:6vw}
+ .e-infant .lens-copy h1 br{display:none}
+ .e-infant .lens-copy h1 em::before{content:" "}
+ .lens-view .lens-glass{max-width:min(74vw,360px)}
+ .lens-key .lens-note{max-width:none;margin-top:.75em}
+ .lens-credit .source{margin:0}
+ .lens-list{margin-top:.5em}
+ .lens-list button{min-height:44px;padding:.34em 0}
+ .lens-list .lens-within{display:inline}
+ .lens-copy .choose{justify-content:space-between}
+}
+@media (orientation:landscape) and (max-height:550px) and (min-width:580px){
+ .essay.e-infant{grid-template-columns:1fr 1fr;grid-template-areas:"intro lens" "key lens" "credit lens";gap:1em 4vw}
+ .e-infant .lens-view{position:sticky;top:2px;align-self:start}
+ .lens-view .lens-glass{max-width:max(175px,calc(100dvh - 178px))}
+ .lens-view figcaption{font-size:.77rem;margin-top:.35em}
+ .lens-copy .choose{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ .lens-unit>g{animation:none}
+ .lens-unit{transition:none}
+}
+
+/* Place the key next to the lens on a tablet and within reach on a short phone. */
+@media(min-width:650px) and (max-aspect-ratio:4/5) {
+ .essay.e-infant{grid-template-columns:1.1fr 1fr;grid-template-areas:"intro intro" "lens key" "credit credit";gap:2.2em 4vw}
+ .lens-copy .choose{justify-content:start;gap:2em}
+ .lens-copy p:not(.kicker){max-width:64ch}
+ .lens-view .lens-glass{width:100%}
+ .lens-credit p{max-width:none}
+}
+@media(max-width:649px) and (orientation:portrait){
+ .essay.e-infant{row-gap:1em;padding-block:16px}
+ .e-infant .lens-copy h1{font-size:clamp(1.68rem,7.6vw,2.7rem);margin-bottom:.38em}
+ .e-infant .lens-copy p:not(.kicker){font-size:.93rem;line-height:1.42}
+ .e-infant .lens-copy .kicker{margin-bottom:.9em}
+ .lens-view .lens-glass{max-width:min(69vw,31dvh)}
+ .lens-copy .choose{margin-top:.5em}
+ .lens-view figcaption{font-size:.8rem;margin-top:.45em}
+ .lens-list{margin-top:.4em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.75em}
+ .lens-list button{font-size:.8rem;gap:.35em;grid-template-columns:1.38em minmax(0,1fr) auto;line-height:1.18}
+ .lens-list button b{font-size:1.27em}
+ .lens-list button:nth-child(5),.e-infant[data-pick='1'] .lens-list button{grid-column:1/-1}
+ .lens-key .lens-note{margin-top:.7em}
+ .lens-key h2{display:inline;font-size:1rem}
+ .lens-key .lens-hint{display:inline;font-size:.8em;margin-left:.4em}
+}
+@media(max-width:378px) and (orientation:portrait){
+ .e-infant[data-pick="0"] .lens-list button{grid-template-columns:minmax(0,1fr) auto;font-size:.78rem}
+ .e-infant[data-pick="0"] .lens-list button svg{display:none}
+ .lens-list{column-gap:1em}
+ .lens-list button b{font-size:1.1em}
+}

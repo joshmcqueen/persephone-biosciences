@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#54051e">
+<title>Persephone Biosciences · Seed extension</title>
+<meta name="description" content="The science and business behind Bloom and Thrive, from Persephone’s first research question to its plans for retail. November 2026.">
+<link rel="icon" href="./brand/blue.png">
+<link rel="preload" as="font" type="font/woff2" href="./brand/jakarta.woff2" crossorigin>
+<link rel="preload" as="image" href="./images/flower-wide.webp">
+<link rel="stylesheet" href="./src/base.css">
+<link rel="stylesheet" href="./src/comparison.css">
+<link rel="stylesheet" href="./src/scenes.css">
+<link rel="stylesheet" href="./src/packet.css">
+<link rel="stylesheet" href="./src/charts.css">
+<link rel="stylesheet" href="./src/gallery.css">
+<link rel="stylesheet" href="./src/voices.css">
+<link rel="stylesheet" href="./src/appendix.css">
+<link rel="stylesheet" href="./src/discovery.css">
+<link rel="stylesheet" href="./src/dishes.css">
+<link rel="stylesheet" href="./src/lens.css">
+<link rel="stylesheet" href="./src/traction.css">
+<script type="module" src="./src/app.js"></script>
+</head>
+<body class="dark" data-scene="opening">
+<div id="canvas" aria-hidden="true"></div>
+<header class="top">
+<button class="logo" data-go="opening" aria-label="Persephone Biosciences, return to opening"><img alt="" src="./brand/logo.png"></button>
+<nav aria-label="Presentation controls">
+<button id="sound" title="Turn sound effects on" aria-label="Sound effects" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4 M7 6v12 M12 2v20 M17 7v10 M22 10v4"/></svg><span>Sound off</span></button>
+<button id="motion" aria-label="Pause motion" title="Pause motion"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14 M16 5v14"/></svg></button>
+<button id="expand" aria-label="Enter full screen" title="Enter full screen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
+<button id="chapters" aria-haspopup="dialog" aria-label="Chapters"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6H22 M2 12H22 M2 18H16"/></svg><span>Chapters</span></button>
+</nav>
+</header>
+<main id="stage" tabindex="-1" aria-label="Presentation"><noscript>This presentation needs JavaScript to display the nine chapters.</noscript></main>
+<footer class="bottom">
+<button id="current" aria-label="Choose a chapter" aria-haspopup="dialog"><span id="number"></span><span id="chapterTitle"></span></button>
+<button id="readMore" hidden>More below</button><nav id="rail" aria-label="Scene progress"></nav>
+<div class="pager">
+<button data-step="-1" class="prev" aria-label="Previous scene" title="Previous scene"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15.5 5 8.5 12 15.5 19"/></svg></button>
+<button data-step="1" class="next" aria-label="Next scene" title="Next scene"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 5 15.5 12 8.5 19"/></svg></button>
+</div></footer>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="dialog-head"><h2 id="panelTitle"></h2><button id="closePanel" aria-label="Close and return" title="Close and return" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19 M5 19L19 5"/></svg></button></div><div id="panelBody"></div></dialog>
+<div role="status" id="announcement" class="sr"></div><div id="notice" role="status"></div>
+</body></html>
